@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light;
+  font-family:
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    system-ui,
+    sans-serif;
+  color: #20232a;
+  background: #f4f6f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 720px;
+  min-height: 520px;
+  margin: 0;
+  background:
+    linear-gradient(180deg, #ffffff 0, #f4f6f9 180px);
+}
+
+button,
+progress {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.file-summary {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.file-summary strong,
+.file-summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-summary strong {
+  font-size: 17px;
+}
+
+.file-summary span {
+  color: #6d7480;
+  font-size: 13px;
+}
+
+.button {
+  min-width: 108px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid #c8ced8;
+  border-radius: 8px;
+  color: #2a303a;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: #7185a5;
+  background: #f8faff;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(54 109 214 / 24%);
+  outline-offset: 2px;
+}
+
+.button-primary {
+  border-color: #366dd6;
+  color: #ffffff;
+  background: #366dd6;
+}
+
+.button-primary:hover:not(:disabled) {
+  border-color: #285dc0;
+  background: #285dc0;
+}
+
+.button:disabled {
+  color: #969da8;
+  border-color: #d8dce3;
+  background: #eceff3;
+  cursor: not-allowed;
+}
+
+.wave-panel {
+  position: relative;
+  min-height: 244px;
+  margin-top: 28px;
+  padding: 28px 20px;
+  overflow: hidden;
+  border: 1px solid #dce1e9;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgb(34 49 74 / 6%);
+}
+
+#waveform {
+  min-height: 186px;
+}
+
+.wave-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7b8390;
+  background: rgb(255 255 255 / 92%);
+}
+
+.wave-loading[hidden] {
+  display: none;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.time-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 16px;
+  border: 1px solid #e0e4ea;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.time-grid span {
+  color: #777f8b;
+  font-size: 12px;
+}
+
+.time-grid strong {
+  color: #252a33;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.status-panel {
+  margin-top: 18px;
+}
+
+#exportProgress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 9px;
+  accent-color: #366dd6;
+}
+
+#exportProgress[hidden] {
+  display: none;
+}
+
+#statusMessage {
+  min-height: 22px;
+  margin: 0;
+  color: #626a76;
+  font-size: 13px;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+#statusMessage.error {
+  color: #b42318;
+}
+
+#statusMessage.success {
+  color: #1b7b45;
+}
+
+@media (max-width: 800px) {
+  .app-shell {
+    padding: 22px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

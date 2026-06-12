@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' app: blob:; connect-src 'self' app:; img-src 'self' data:"
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频剪切工具</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button id="openButton" class="button button-primary" type="button">
+          打开音频
+        </button>
+        <div class="file-summary">
+          <strong id="fileName">尚未打开音频</strong>
+          <span id="fileDetail">支持 WAV、MP3、M4A、FLAC、OGG、AAC</span>
+        </div>
+      </header>
+
+      <section class="wave-panel" aria-label="音频波形">
+        <div id="waveform"></div>
+        <div id="waveLoading" class="wave-loading">
+          打开音频后在这里显示波形
+        </div>
+      </section>
+
+      <section class="time-grid" aria-label="时间信息">
+        <div>
+          <span>当前</span>
+          <strong id="currentTime">00:00.00</strong>
+        </div>
+        <div>
+          <span>开始</span>
+          <strong id="startTime">00:00.00</strong>
+        </div>
+        <div>
+          <span>结束</span>
+          <strong id="endTime">00:00.00</strong>
+        </div>
+        <div>
+          <span>选区时长</span>
+          <strong id="selectionDuration">00:00.00</strong>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="剪切操作">
+        <button id="playPauseButton" class="button" type="button" disabled>
+          播放
+        </button>
+        <button id="playSelectionButton" class="button" type="button" disabled>
+          播放选区
+        </button>
+        <button id="saveButton" class="button button-primary" type="button" disabled>
+          保存剪切结果
+        </button>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <progress id="exportProgress" max="100" value="0" hidden></progress>
+        <p id="statusMessage">请选择一个音频文件。</p>
+      </section>
+    </main>
+
+    <script type="module" src="./renderer.mjs"></script>
+  </body>
+</html>
